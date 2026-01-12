@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Donnez Band | Ticket Sales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  text-align: center;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ===== TEXT ===== */
+h1 {
+  color: #ffffff;
+  margin-top: 30px;
+}
+
+p {
+  color: #e0e0e0;
+}
+
+/* ===== CARDS ===== */
+.ticket, .loader-box, .error-box {
+  background: rgba(255, 255, 255, 0.97);
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 380px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ===== TICKET PACKAGES ===== */
+.package {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+.details {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  margin-top: 18px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  background: #007bff;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+
+/* ===== HIDDEN ===== */
+.hidden {
+  display: none;
+}
+
+/* ===== LOADING SPINNER ===== */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 6px solid #ddd;
+  border-top: 6px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 25px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== ERROR PAGE FIX (CRITICAL) ===== */
+#errorPage h1 {
+  color: #c62828;
+  margin-bottom: 10px;
+}
+
+#errorPage p {
+  color: #333;
+}
+
+#errorPage .contact p {
+  color: #222;
+  font-size: 14px;
+}
+
+#errorPage .contact a {
+  color: #007bff;
+  font-weight: bold;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= MAIN PAGE ================= -->
+<div id="mainPage">
+  <h1>🎟 Donnez Band</h1>
+  <p>Official Ticket Sales</p>
+
+  <div class="ticket">
+    <div class="package">Premium Ticket</div>
+    <div class="details">Front row access • VIP entry • Exclusive experience</div>
+    <button class="btn" onclick="startLoading()">Buy Premium</button>
+  </div>
+
+  <div class="ticket">
+    <div class="package">Gold Ticket</div>
+    <div class="details">Priority seating • Early access</div>
+    <button class="btn" onclick="startLoading()">Buy Gold</button>
+  </div>
+
+  <div class="ticket">
+    <div class="package">Regular Ticket</div>
+    <div class="details">General admission</div>
+    <button class="btn" onclick="startLoading()">Buy Regular</button>
+  </div>
+</div>
+
+<!-- ================= LOADING PAGE ================= -->
+<div id="loadingPage" class="hidden">
+  <div class="loader-box">
+    <h3 style="color:#222;">Processing your request…</h3>
+    <div class="spinner"></div>
+    <p style="color:#555;">Please wait</p>
+  </div>
+</div>
+
+<!-- ================= ERROR PAGE ================= -->
+<div id="errorPage" class="hidden">
+  <div class="error-box">
+    <h1>⚠️ 404 / Service Unavailable</h1>
+    <p>Ticket purchases are temporarily unavailable.</p>
+
+    <div class="contact">
+      <p><strong>Customer Service</strong></p>
+      <p>
+        Email:
+        <a href="mailto:donnezmanagement6@gmail.com">
+          donnezmanagement6@gmail.com
+        </a>
+      </p>
+    </div>
+
+    <button class="btn" onclick="goBack()">Go Back</button>
+  </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+function startLoading() {
+  document.getElementById("mainPage").style.display = "none";
+  document.getElementById("loadingPage").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("loadingPage").style.display = "none";
+    document.getElementById("errorPage").style.display = "block";
+  }, 2000);
+}
+
+function goBack() {
+  document.getElementById("errorPage").style.display = "none";
+  document.getElementById("mainPage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
